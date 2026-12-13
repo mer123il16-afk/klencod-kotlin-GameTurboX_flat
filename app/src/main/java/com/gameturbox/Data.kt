@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.graphics.drawable.toBitmap
 import org.json.JSONObject
 
-data class GameApp(val pkg: String, val name: String, val icon: ImageBitmap?)
+data class GameApp(val pkg: String, val name: String, val icon: ImageBitmap?, val version: String = "", val isGame: Boolean = false)
 
 /** fps=0 / quality="" / res=0 تعني تلقائي */
 data class GameSettings(
@@ -46,25 +46,38 @@ class Store(ctx: Context) {
     fun remove(pkg: String) {
         sp.edit().putStringSet("added", added() - pkg).putStringSet("hidden", hidden() + pkg).apply()
     }
-    fun settings(pkg: String) = GameSettings.from(sp.getString("gs_$pkg", null))
+    var defClean: Boolean
+        get() = sp.getBoolean("dc", true)
+        set(v) { sp.edit().putBoolean("dc", v).apply() }
+    var defOverlay: Boolean
+        get() = sp.getBoolean("do", true)
+        set(v) { sp.edit().putBoolean("do", v).apply() }
+    var defHeat: Boolean
+        get() = sp.getBoolean("dh", true)
+        set(v) { sp.edit().putBoolean("dh", v).apply() }
+    fun settings(pkg: String): GameSettings {
+        val raw = sp.getString("gs_$pkg", null) ?: return GameSettings(clean = defClean, overlay = defOverlay, heat = defHeat)
+        return GameSettings.from(raw)
+    }
     fun save(pkg: String, gs: GameSettings) { sp.edit().putString("gs_$pkg", gs.toJson()).apply() }
 }
 
 object Games {
-    /** يعيد (الألعاب، بقية التطبيقات القابلة للإضافة) */
+    /** يعيد (الألعاب التي أضافها المستخدم وما زالت مثبتة، بقية التطبيقات مع تقديم الألعاب أولاً) */
     fun load(ctx: Context, store: Store): Pair<List<GameApp>, List<GameApp>> {
         val pm = ctx.packageManager
         val q = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
         val apps = pm.queryIntentActivities(q, 0).map { it.activityInfo.applicationInfo }
             .distinctBy { it.packageName }.filter { it.packageName != ctx.packageName }
-        val hidden = store.hidden(); val added = store.added()
+        val added = store.added()
         fun mk(a: ApplicationInfo) = GameApp(
             a.packageName, pm.getApplicationLabel(a).toString(),
-            try { pm.getApplicationIcon(a.packageName).toBitmap(96, 96).asImageBitmap() } catch (e: Exception) { null })
-        val isGame = { a: ApplicationInfo -> a.category == ApplicationInfo.CATEGORY_GAME }
-        val games = apps.filter { (isGame(it) && it.packageName !in hidden) || it.packageName in added }
-        val gamePkgs = games.map { it.packageName }.toSet()
-        val others = apps.filter { it.packageName !in gamePkgs }
-        return games.map(::mk).sortedBy { it.name.lowercase() } to others.map(::mk).sortedBy { it.name.lowercase() }
+            try { pm.getApplicationIcon(a.packageName).toBitmap(96, 96).asImageBitmap() } catch (e: Exception) { null },
+            try { pm.getPackageInfo(a.packageName, 0).versionName ?: "" } catch (e: Exception) { "" },
+            a.category == ApplicationInfo.CATEGORY_GAME)
+        val games = apps.filter { it.packageName in added }.map(::mk).sortedBy { it.name.lowercase() }
+        val others = apps.filter { it.packageName !in added }.map(::mk)
+            .sortedWith(compareByDescending<GameApp> { it.isGame }.thenBy { it.name.lowercase() })
+        return games to others
     }
 }
