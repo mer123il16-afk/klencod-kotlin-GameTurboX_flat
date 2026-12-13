@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">GAME TURBO X</string>
+    <string name="tab_home">الرئيسية</string>
+    <string name="tab_games">الألعاب</string>
+    <string name="tab_boost">التحسين</string>
+    <string name="tab_turbo" translatable="false">Turbo</string>
+    <string name="perf_status">فئة أداء الجهاز</string>
+    <string-array name="tier_names">
+        <item>ضعيف جداً</item><item>ضعيف</item><item>متوسط</item><item>قوي</item><item>قوي جداً</item>
+    </string-array>
+    <string-array name="thermal_names">
+        <item>عادية</item><item>خفيفة</item><item>متوسطة</item><item>شديدة</item><item>حرجة</item><item>طوارئ</item><item>إغلاق</item>
+    </string-array>
+    <string name="battery">البطارية</string>
+    <string name="temp">حرارة البطارية</string>
+    <string name="na">غير متاحة</string>
+    <string name="thermal">الحالة الحرارية (Android)</string>
+    <string name="ram">الذاكرة RAM</string>
+    <string name="ram_fmt">متاحة %1$d MB من %2$d MB</string>
+    <string name="storage">المساحة الحرة</string>
+    <string name="storage_fmt">%1$.1f GB</string>
+    <string name="display">الشاشة</string>
+    <string name="display_fmt">حتى %1$d Hz</string>
+    <string name="cpu">المعالج</string>
+    <string name="cpu_fmt">%1$d نواة • %2$s</string>
+    <string name="turbo_left">وقت Turbo المتبقي</string>
+    <string name="turbo_off">غير مفعّل</string>
+    <string name="games_count">الألعاب المثبتة: %1$d</string>
+    <string name="btn_boost">تحسين الأداء الآن</string>
+    <string name="btn_play">تشغيل</string>
+    <string name="btn_add">إضافة لعبة</string>
+    <string name="btn_remove">إزالة من القائمة</string>
+    <string name="btn_close">إغلاق</string>
+    <string name="need_turbo">شاهد إعلاناً لتفعيل Turbo أولاً</string>
+    <string name="boost_result">الذاكرة المتاحة قبل التنظيف: %1$d MB، بعده: %2$d MB</string>
+    <string name="no_games">لا توجد ألعاب مكتشفة. أضف لعبة يدوياً.</string>
+    <string name="add_title">اختر تطبيقاً لإضافته</string>
+    <string name="launch_fail">تعذّر تشغيل التطبيق</string>
+    <string name="fps">FPS المستهدف</string>
+    <string name="quality">الجودة</string>
+    <string name="resolution">الدقة</string>
+    <string name="auto">تلقائي</string>
+    <string name="opt_clean">تنظيف الذاكرة قبل التشغيل</string>
+    <string name="opt_overlay">إظهار اللوحة العائمة</string>
+    <string name="opt_heat">تنبيه عند ارتفاع الحرارة</string>
+    <string name="game_note">هذه قيم مقترحة تضبطها من إعدادات اللعبة نفسها. لا يستطيع أي تطبيق فرض FPS أو دقة على لعبة أخرى. الخيارات الأعلى من معدل تحديث شاشتك معطّلة.</string>
+    <string name="rec_title">توصية لجهازك</string>
+    <string name="rec_fmt">FPS %1$d • جودة %2$s • %3$dp</string>
+    <string name="hot_warn">الجهاز ساخن: أُوقفت عمليات التحسين. خفّض إعدادات اللعبة واترك الجهاز يبرد.</string>
+    <string name="mode_title">وضع التحسين</string>
+    <string name="mode_ultra" translatable="false">ULTRA PERFORMANCE</string>
+    <string name="mode_balanced" translatable="false">BALANCED MODE</string>
+    <string name="mode_battery" translatable="false">BATTERY SAVER</string>
+    <string name="mode_lowend" translatable="false">LOW-END DEVICE MODE</string>
+    <string name="mode_auto" translatable="false">SMART AUTO MODE</string>
+    <string name="boost_about">يستخدم التنظيف واجهة Android الرسمية لإنهاء العمليات الخلفية الآمنة لتطبيقات المستخدم فقط، ولا يمسّ تطبيقات النظام. قد يعيد النظام تشغيل بعضها، لذلك تظهر النتيجة الفعلية بالأرقام.</string>
+    <string name="overlay_perm">منح صلاحية الظهور فوق التطبيقات</string>
+    <string name="overlay_start">تشغيل اللوحة العائمة</string>
+    <string name="overlay_stop">إيقاف اللوحة العائمة</string>
+    <string name="overlay_need_perm">امنح صلاحية الظهور فوق التطبيقات أولاً</string>
+    <string name="watch_ad">شاهد إعلاناً واحصل على ساعتين Turbo</string>
+    <string name="ad_loading">جارٍ تحميل الإعلان…</string>
+    <string name="ad_failed">لم تُمنح المكافأة: أُغلق الإعلان قبل اكتماله أو فشل عرضه</string>
+    <string name="ad_ok">تمت إضافة 120 دقيقة Turbo</string>
+    <string name="turbo_cap">الحد الأقصى المتراكم 4 ساعات. الوقت يستمر حتى بعد إغلاق التطبيق أو إعادة تشغيل الهاتف.</string>
+    <string name="turbo_features">Turbo يفعّل: تنظيف الذاكرة قبل اللعب، واللوحة العائمة، ومراقبة الحرارة أثناء اللعب.</string>
+    <string name="svc_running">اللوحة العائمة تعمل</string>
+    <string name="svc_hot">الجهاز ساخن - خفّض إعدادات اللعبة</string>
+    <string name="ov_info">الوضع: %1$s\nالبطارية: %2$d%% • الحرارة: %3$s\nRAM متاحة: %4$d MB\nTurbo: %5$d دقيقة</string>
+    <string name="ov_hide">إخفاء</string>
+    <string name="ov_open">فتح</string>
+    <string name="ov_stop">إيقاف</string>
+</resources>

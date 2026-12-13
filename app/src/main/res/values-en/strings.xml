@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_home">Home</string>
+    <string name="tab_games">Games</string>
+    <string name="tab_boost">Boost</string>
+    <string name="perf_status">Device performance class</string>
+    <string-array name="tier_names">
+        <item>Very low</item><item>Low</item><item>Mid</item><item>High</item><item>Very high</item>
+    </string-array>
+    <string-array name="thermal_names">
+        <item>Normal</item><item>Light</item><item>Moderate</item><item>Severe</item><item>Critical</item><item>Emergency</item><item>Shutdown</item>
+    </string-array>
+    <string name="battery">Battery</string>
+    <string name="temp">Battery temperature</string>
+    <string name="na">Unavailable</string>
+    <string name="thermal">Thermal state (Android)</string>
+    <string name="ram">RAM</string>
+    <string name="ram_fmt">%1$d MB free of %2$d MB</string>
+    <string name="storage">Free storage</string>
+    <string name="storage_fmt">%1$.1f GB</string>
+    <string name="display">Display</string>
+    <string name="display_fmt">Up to %1$d Hz</string>
+    <string name="cpu">Processor</string>
+    <string name="cpu_fmt">%1$d cores • %2$s</string>
+    <string name="turbo_left">Turbo time left</string>
+    <string name="turbo_off">Inactive</string>
+    <string name="games_count">Installed games: %1$d</string>
+    <string name="btn_boost">Boost now</string>
+    <string name="btn_play">Play</string>
+    <string name="btn_add">Add game</string>
+    <string name="btn_remove">Remove from list</string>
+    <string name="btn_close">Close</string>
+    <string name="need_turbo">Watch an ad to activate Turbo first</string>
+    <string name="boost_result">Free RAM before cleaning: %1$d MB, after: %2$d MB</string>
+    <string name="no_games">No games detected. Add one manually.</string>
+    <string name="add_title">Pick an app to add</string>
+    <string name="launch_fail">Could not launch the app</string>
+    <string name="fps">Target FPS</string>
+    <string name="quality">Quality</string>
+    <string name="resolution">Resolution</string>
+    <string name="auto">Auto</string>
+    <string name="opt_clean">Clean memory before launch</string>
+    <string name="opt_overlay">Show floating panel</string>
+    <string name="opt_heat">Alert on high temperature</string>
+    <string name="game_note">These are recommended values you set inside the game itself. No app can force FPS or resolution on another game. Options above your screen refresh rate are disabled.</string>
+    <string name="rec_title">Recommendation for your device</string>
+    <string name="rec_fmt">FPS %1$d • %2$s quality • %3$dp</string>
+    <string name="hot_warn">Device is hot: optimizations paused. Lower the game settings and let it cool down.</string>
+    <string name="mode_title">Boost mode</string>
+    <string name="boost_about">Cleaning uses the official Android API to end safe background processes of user apps only. System apps are untouched. Android may restart some of them, so the real result is shown in numbers.</string>
+    <string name="overlay_perm">Grant draw-over-apps permission</string>
+    <string name="overlay_start">Start floating panel</string>
+    <string name="overlay_stop">Stop floating panel</string>
+    <string name="overlay_need_perm">Grant the draw-over-apps permission first</string>
+    <string name="watch_ad">Watch an ad, get 2 hours of Turbo</string>
+    <string name="ad_loading">Loading ad…</string>
+    <string name="ad_failed">No reward: the ad was closed early or failed to show</string>
+    <string name="ad_ok">120 minutes of Turbo added</string>
+    <string name="turbo_cap">Maximum stackable time is 4 hours. Time keeps running after closing the app or rebooting.</string>
+    <string name="turbo_features">Turbo enables: memory cleaning before play, the floating panel, and heat monitoring while playing.</string>
+    <string name="svc_running">Floating panel running</string>
+    <string name="svc_hot">Device is hot - lower game settings</string>
+    <string name="ov_info">Mode: %1$s\nBattery: %2$d%% • Temp: %3$s\nFree RAM: %4$d MB\nTurbo: %5$d min</string>
+    <string name="ov_hide">Hide</string>
+    <string name="ov_open">Open</string>
+    <string name="ov_stop">Stop</string>
+</resources>
